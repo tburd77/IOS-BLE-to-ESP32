@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24412" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="rcv-dl-Uj0">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24405"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="2rw-kQ-xVw">
+            <objects>
+                <viewController id="3xu-Y7-Vpa" customClass="ViewController" customModule="IOS_to_ESP32_BLE" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="ERm-Hc-vj6">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="iJs-s0-93B">
+                                <rect key="frame" x="16" y="309" width="361" height="475"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0h1-HD-PZq">
+                                <rect key="frame" x="16" y="235" width="75" height="35"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Button"/>
+                                <connections>
+                                    <action selector="rescanForBLEDevices:" destination="3xu-Y7-Vpa" eventType="touchUpInside" id="KZd-lA-zC7"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="dIl-bx-OBE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="r1E-ui-PCo"/>
+                    <connections>
+                        <outlet property="tableView" destination="iJs-s0-93B" id="Bbv-3Q-F2N"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FIZ-Cx-RiF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="803.81679389312978" y="87.323943661971839"/>
+        </scene>
+        <!--Color Picker View Controller-->
+        <scene sceneID="AbY-jy-KAL">
+            <objects>
+                <viewController storyboardIdentifier="ColorPicker" id="a1B-LL-wHM" customClass="ColorPickerViewController" customModule="IOS_to_ESP32_BLE" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Oye-OP-pS9">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="WVO-qw-IwL" userLabel="Red Slider">
+                                <rect key="frame" x="35.666666666666657" y="158" width="322" height="34"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="322" id="cfM-Uh-XRN"/>
+                                    <constraint firstAttribute="height" constant="34" id="gMl-fQ-aDl"/>
+                                </constraints>
+                                <connections>
+                                    <action selector="redSlider:" destination="a1B-LL-wHM" eventType="valueChanged" id="Cx1-y7-qSI"/>
+                                </connections>
+                            </slider>
+                            <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="MsR-nd-C8v" userLabel="Green Slider">
+                                <rect key="frame" x="35.666666666666657" y="200" width="322" height="34"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="322" id="1ya-YI-eyb"/>
+                                    <constraint firstAttribute="height" constant="34" id="tpA-Eq-0Vq"/>
+                                </constraints>
+                                <connections>
+                                    <action selector="greenSlider:" destination="a1B-LL-wHM" eventType="valueChanged" id="HVe-yt-uhX"/>
+                                </connections>
+                            </slider>
+                            <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="cqK-fm-xYu" userLabel="Blue Slider">
+                                <rect key="frame" x="35.666666666666657" y="242" width="322" height="34"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="34" id="22B-1y-nuV"/>
+                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="322" id="IIF-aM-hTu"/>
+                                    <constraint firstAttribute="width" constant="322" id="QCn-rb-uJD"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="34" id="kS9-Nq-d8Z"/>
+                                </constraints>
+                                <connections>
+                                    <action selector="blueSlider:" destination="a1B-LL-wHM" eventType="valueChanged" id="lwm-VL-U9e"/>
+                                </connections>
+                            </slider>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="eaL-Vz-Ush">
+                                <rect key="frame" x="35" y="352" width="323" height="400"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="400" id="2Jl-9z-t7L"/>
+                                    <constraint firstAttribute="width" constant="323" id="eTO-4Q-adH"/>
+                                </constraints>
+                            </tableView>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="uE9-zW-vqf">
+                                <rect key="frame" x="130" y="292" width="130" height="31"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="130" id="RHD-ea-HfH"/>
+                                    <constraint firstAttribute="height" constant="30" id="WiD-xo-jBS"/>
+                                </constraints>
+                                <segments>
+                                    <segment title="One"/>
+                                    <segment title="Two"/>
+                                </segments>
+                                <connections>
+                                    <action selector="channel:" destination="a1B-LL-wHM" eventType="valueChanged" id="yae-9Z-tRH"/>
+                                </connections>
+                            </segmentedControl>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Channel" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YZv-ia-HZe">
+                                <rect key="frame" x="34" y="292" width="80" height="36"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="36" id="WUZ-D0-LB7"/>
+                                    <constraint firstAttribute="width" constant="80" id="fKg-C4-J8P"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jdi-4G-Uho">
+                                <rect key="frame" x="35.666666666666657" y="118" width="322" height="32"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="32" id="YBC-Sa-L6c"/>
+                                    <constraint firstAttribute="width" constant="322" id="lZp-XV-aXs"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="5R1-qp-h5G"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="uE9-zW-vqf" firstAttribute="leading" secondItem="YZv-ia-HZe" secondAttribute="trailing" constant="16" id="6Hy-ct-yYi"/>
+                            <constraint firstItem="eaL-Vz-Ush" firstAttribute="top" secondItem="YZv-ia-HZe" secondAttribute="bottom" constant="24" id="BbP-rx-07n"/>
+                            <constraint firstItem="YZv-ia-HZe" firstAttribute="top" secondItem="cqK-fm-xYu" secondAttribute="bottom" constant="16" id="Bqd-iP-3o6"/>
+                            <constraint firstItem="jdi-4G-Uho" firstAttribute="centerX" secondItem="Oye-OP-pS9" secondAttribute="centerX" id="Ged-CL-6yU"/>
+                            <constraint firstItem="cqK-fm-xYu" firstAttribute="top" secondItem="MsR-nd-C8v" secondAttribute="bottom" constant="8" id="ICU-Lb-TkP"/>
+                            <constraint firstItem="WVO-qw-IwL" firstAttribute="top" secondItem="jdi-4G-Uho" secondAttribute="bottom" constant="8" id="N2O-iO-dCz"/>
+                            <constraint firstItem="jdi-4G-Uho" firstAttribute="top" secondItem="5R1-qp-h5G" secondAttribute="top" id="YU1-i4-nUs"/>
+                            <constraint firstItem="MsR-nd-C8v" firstAttribute="centerX" secondItem="Oye-OP-pS9" secondAttribute="centerX" id="Zng-vS-hSN"/>
+                            <constraint firstItem="MsR-nd-C8v" firstAttribute="top" secondItem="WVO-qw-IwL" secondAttribute="bottom" constant="8" id="aJO-t6-BQR"/>
+                            <constraint firstItem="eaL-Vz-Ush" firstAttribute="centerX" secondItem="Oye-OP-pS9" secondAttribute="centerX" id="h06-vM-6IP"/>
+                            <constraint firstItem="YZv-ia-HZe" firstAttribute="leading" secondItem="5R1-qp-h5G" secondAttribute="leading" constant="34" id="hCX-if-C31"/>
+                            <constraint firstItem="WVO-qw-IwL" firstAttribute="centerX" secondItem="Oye-OP-pS9" secondAttribute="centerX" id="kvu-I6-MA5"/>
+                            <constraint firstItem="cqK-fm-xYu" firstAttribute="centerX" secondItem="Oye-OP-pS9" secondAttribute="centerX" id="ue2-dH-Fbx"/>
+                            <constraint firstItem="uE9-zW-vqf" firstAttribute="top" secondItem="cqK-fm-xYu" secondAttribute="bottom" constant="16" id="wkR-ie-1Gm"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="blueSlider_Outlet" destination="cqK-fm-xYu" id="AkX-kT-yw6"/>
+                        <outlet property="channel_Outlet" destination="uE9-zW-vqf" id="q08-z5-wQF"/>
+                        <outlet property="greenSlider_Outlet" destination="MsR-nd-C8v" id="R37-wh-MjR"/>
+                        <outlet property="previewView" destination="jdi-4G-Uho" id="f2g-oh-v1P"/>
+                        <outlet property="redSlider_Outlet" destination="WVO-qw-IwL" id="Nkn-Px-gSk"/>
+                        <outlet property="tableView" destination="eaL-Vz-Ush" id="YWi-O1-u0q"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Mo9-jR-WeW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1904.5801526717557" y="86.619718309859152"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="oq1-8y-1ND">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="rcv-dl-Uj0" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="pak-MY-QiW">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="3xu-Y7-Vpa" kind="relationship" relationship="rootViewController" id="fJ2-Vp-lXj"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="BeO-UN-zvv" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-122.90076335877862" y="87.323943661971839"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
